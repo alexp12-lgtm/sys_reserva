@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="{{ url_for('static', filename='img/src_icon.png') }}" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title%}
+            SRC
+        {% endblock %}
+    </title>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+
+    <!-- AlertifyJS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/alertify.css') }}">
+
+    <!-- Inputmask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/inputmask.min.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/default.css') }}">
+</head>
+<body class="bg-light">
+    {% if current_user.is_authenticated %}
+    <nav class="navbar navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <span class="navbar-brand fw-bold">
+                Sistema de Reservas de Cómputo
+            </span>
+
+            <form method="POST" action="{{ url_for('logout') }}" onsubmit="return confirmCerrarSesion(event);">
+                <button type="submit" class="btn btn-light btn-sm" title="Cerrar sesión">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </nav>
+    {% endif %}
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            <div class="container mt-3">
+                {% for categoria, mensaje in mensajes %}
+                    <div class="alert alert-{{ categoria }} alert-dismissible fade show" role="alert">
+                        {{ mensaje }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+    <!-- jQuery -->
+    <script src="{{ url_for('static', filename='js/jquery-3.7.1.min.js') }}"></script>
+    <!-- Inputmask -->
+    <script src="{{ url_for('static', filename='js/jquery.inputmask.bundle.js') }}"></script>
+    <!-- Bootstrap -->
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+    <!-- AlertifyJS -->
+    <script src="{{ url_for('static', filename='js/alertify.js') }}"></script>
+    <!-- Iconos -->
+    <script src="{{ url_for('static', filename='js/fontawesome.js') }}"></script>
+    <script>
+        function confirmCerrarSesion(event) {
+            event.preventDefault();
+            alertify.confirm('Cerrar Sesión','¿Estás seguro de que deseas cerrar sesión?',
+                function() {
+                    event.target.submit();
+                },
+                function() {
+                    alertify.error('Cierre de sesión cancelado');
+            }).set('labels',{
+                ok:'Aceptar',
+                cancel:'Cancelar'
+            });
+            return false;
+        }
+
+    function confirmEliminar(event, form) {
+        event.preventDefault();
+        alertify.confirm('Eliminar','¿Estás seguro de que deseas eliminar este registro?',
+            function() {
+                form.submit();
+            },
+            function() {
+                alertify.error('Eliminación cancelada');
+        }).set('labels', {
+            ok: 'Aceptar',
+            cancel: 'Cancelar'
+        });
+        return false;
+    }
+
+    $(document).ready(function () {
+        $('.usuario').inputmask('99999999-9');
+        $('.movil').inputmask('9999-9999');
+    });
+</script>
+
+{% block scripts %}{% endblock %}
+</body>
+
+</html>

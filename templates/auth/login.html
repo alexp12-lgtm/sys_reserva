@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+<div class="container min-vh-100 d-flex align-items-center justify-content-center py-4">
+    <div class="card border-0 shadow rounded-4"
+        style="max-width: 430px; width: 100%;">
+        <div class="card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="text-center mb-3">
+                    <img src="{{ url_for('static', filename='img/src_icon.png') }}" class="img-fluid" alt="Logo" width="200">
+                </div>
+                <h2 class="fw-bold">Iniciar sesión</h2>
+                <p class="text-secondary">
+                    Sistema de Reservas de Cómputo
+                </p>
+            </div>
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="mb-3">
+                    <label for="login_usuario" class="form-label">
+                        Usuario
+                    </label>
+                    <input
+                        type="text"
+                        class="form-control form-control-lg"
+                        id="login_usuario"
+                        name="usuario"
+                        placeholder="Ingresa tu usuario"
+                        autocomplete="username"
+                        required
+                        autofocus
+                    >
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="form-label">
+                        Contraseña
+                    </label>
+                    <input
+                        type="password"
+                        class="form-control form-control-lg"
+                        id="password"
+                        name="password"
+                        placeholder="Ingresa tu contraseña"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+                <button type="submit"
+                        class="btn btn-primary btn-lg w-100">
+                    Iniciar sesión
+                </button>
+            </form>
+            <hr class="my-4">
+            <p class="text-secondary text-center small mb-0">
+                Acceso exclusivo para usuarios autorizados.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

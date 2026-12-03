@@ -1,0 +1,37 @@
+
+{% for computo in computos %}
+<div class="modal fade" id="modalEditarComputo{{ computo.idcomputo }}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow">
+      <div class="modal-header border-bottom">
+        <h5 class="modal-title fw-bold">
+          <i class="fa-solid fa-pen-to-square text-warning me-2"></i> Editar Cómputo
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <form action="{{ url_for('editar_computo', idcomputo=computo.idcomputo) }}" method="POST">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Código</label>
+            <input type="text" name="codigo" class="form-control" value="{{ computo.codigo }}" maxlength="10" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Nombre del equipo</label>
+            <input type="text" name="nombre" class="form-control" value="{{ computo.nombre }}" maxlength="25" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Descripción</label>
+            <textarea name="descripcion" class="form-control" rows="3" required>{{ computo.descripcion }}</textarea>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-floppy-disk me-1"></i> Actualizar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endfor %}

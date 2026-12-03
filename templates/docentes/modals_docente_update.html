@@ -1,0 +1,45 @@
+<div class="modal fade" id="modalEditarDocente{{ docente.iddocente }}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <form method="POST" action="{{ url_for('editar_docente') }}">
+        <input type="hidden" name="iddocente" value="{{ docente.iddocente }}">
+        <div class="modal-header">
+          <h5 class="modal-title">Editar Docente</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Nombres</label>
+            <input type="text" class="form-control" name="nombres" value="{{ docente.nombres }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Apellidos</label>
+            <input type="text" class="form-control" name="apellidos" value="{{ docente.apellidos }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">DUI (Usuario)</label>
+            <input type="text" class="form-control" name="usuario_dui" value="{{ docente.dui }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" class="form-control" name="telefono" value="{{ docente.telefono }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control" name="correo" value="{{ docente.correo }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nueva contraseña (opcional)</label>
+            <input type="password" class="form-control" name="password" placeholder="Dejar vacío para mantener la actual">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-success">
+            <i class="fa-solid fa-floppy-disk me-1"></i> Actualizar Docente
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

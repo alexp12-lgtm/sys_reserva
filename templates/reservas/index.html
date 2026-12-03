@@ -1,0 +1,256 @@
+
+
+{% extends "base.html" %}
+{% block title %}Reservas{% endblock %}
+{% block content %}
+<main class="container py-5">
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 fw-bold">Gestión de Reservas</h1>
+                    <p class="text-secondary mb-0">Administra las reservas de los equipos de cómputo.</p>
+                </div>
+                <div class="mt-3 mt-md-0">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary me-2 btn-sm" title="Regresar al Dashboard">
+                        <i class="fa-solid fa-circle-arrow-left"></i>
+                    </a>
+                    <button type="button" class="btn btn-primary btn-sm" title="Nueva Reserva" data-bs-toggle="modal" data-bs-target="#modalAgregarReserva">
+                        <i class="fa-solid fa-calendar-plus me-1"></i>
+                    </button>
+                </div>
+            </div>
+            {% include 'reservas/modals_reserva_insert.html' %}
+            <hr>
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card border-0 bg-primary bg-opacity-10">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="me-3 text-primary">
+                                <i class="fa-solid fa-calendar-check fa-2x"></i>
+                            </div>
+                            <div>
+                                <h2 class="h5 fw-bold mb-1">Reservas Activas</h2>
+                                <p class="mb-0 text-secondary">{{ activas }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card border-0 bg-success bg-opacity-10">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="me-3 text-success">
+                                <i class="fa-solid fa-desktop fa-2x"></i>
+                            </div>
+                            <div>
+                                <h2 class="h5 fw-bold mb-1">Cómputos Activos</h2>
+                                <p class="mb-0 text-secondary">{{ computos_activos }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <form action="{{ url_for('reservas') }}" method="GET" style="max-width: 400px; margin-left: auto;">
+                        <div class="input-group">
+                            <input type="search" class="form-control" name="buscar" placeholder="Buscar docente o cómputo..." value="{{ buscar }}">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                            {% if buscar %}
+                            <a href="{{ url_for('reservas') }}" class="btn btn-warning" title="Limpiar búsqueda">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Docente</th>
+                            <th>Cómputo</th>
+                            <th>Fecha inicio</th>
+                            <th>Hora inicio</th>
+                            <th>Fecha fin</th>
+                            <th>Hora fin</th>
+                            <th class="text-center">Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reserva in reservas %}
+                        <tr>
+                            <td>{{ (pagina - 1) * 10 + loop.index }}</td>
+                            <td>{{ reserva.nombres }} {{ reserva.apellidos }}</td>
+                            <td>
+                                <span class="fw-semibold">{{ reserva.codigo }}</span>
+                                <br>
+                                <small class="text-secondary">{{ reserva.nombre_computo }}</small>
+                            </td>
+                            <td>{{ reserva.fecha_inicio }}</td>
+                            <td>{{ ':'.join((reserva.hora_inicio|string).split(':')[:2]) }}</td>
+                            <td>{{ reserva.fecha_fin }}</td>
+                            <td>{{ ':'.join((reserva.hora_fin|string).split(':')[:2]) }}</td>
+                            <td class="text-center">
+                                {% if reserva.estado == 1 %}
+                                <span class="badge bg-success">Activa</span>
+                                {% else %}
+                                <span class="badge bg-danger">Cancelada</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                {% if reserva.estado == 1 %}
+                                <form method="POST" action="{{ url_for('cancelar_reserva', idreserva=reserva.idreserva) }}" class="d-inline" onsubmit="return confirmarCancelarReserva(event,this);">
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Cancelar Reserva">
+                                        <i class="fa-solid fa-calendar-xmark"></i>
+                                    </button>
+                                </form>
+                                {% else %}
+                                <span class="text-secondary">Sin acciones</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="9" class="text-center text-secondary py-4">
+                                No se encontraron reservas registradas.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="row align-items-center mt-4">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0 text-secondary">Mostrando {{ reservas|length }} de {{ total }} reservas</p>
+                </div>
+                <div class="col-md-8">
+                    {% if total_paginas > 1 %}
+                    <nav aria-label="Paginación">
+                        <ul class="pagination justify-content-center justify-content-md-end mb-0">
+                            <li class="page-item {% if pagina == 1 %}disabled{% endif %}">
+                                <a class="page-link" href="{{ url_for('reservas', pagina=pagina-1, buscar=buscar) }}">&laquo;</a>
+                            </li>
+                            {% for numero_pagina in range(1, total_paginas + 1) %}
+                            <li class="page-item {% if numero_pagina == pagina %}active{% endif %}">
+                                <a class="page-link" href="{{ url_for('reservas', pagina=numero_pagina, buscar=buscar) }}">{{ numero_pagina }}</a>
+                            </li>
+                            {% endfor %}
+                            <li class="page-item {% if pagina == total_paginas %}disabled{% endif %}">
+                                <a class="page-link" href="{{ url_for('reservas', pagina=pagina+1, buscar=buscar) }}">&raquo;</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const formulario = document.getElementById('formAgregarReserva');
+    const modal = document.getElementById('modalAgregarReserva');
+    if (!formulario || !modal) return;
+    const computo = document.getElementById('idcomputo');
+    const fechaInicio = document.getElementById('fecha_inicio');
+    const horaInicio = document.getElementById('hora_inicio');
+    const fechaFin = document.getElementById('fecha_fin');
+    const horaFin = document.getElementById('hora_fin');
+    const mensaje = document.getElementById('mensajeDisponibilidad');
+    const boton = document.getElementById('btnGuardarReserva');
+    const hoy = new Date();
+    const fechaHoy = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    fechaInicio.min = fechaHoy;
+    fechaFin.min = fechaHoy;
+    let numeroSolicitud = 0;
+    let disponible = false;
+    async function verificarDisponibilidad() {
+        const solicitudActual = ++numeroSolicitud;
+        disponible = false;
+        boton.disabled = true;
+        const valores = [computo.value, fechaInicio.value, horaInicio.value, fechaFin.value, horaFin.value];
+        if (valores.some(valor => !valor)) {
+            mensaje.className = 'alert alert-secondary mt-3';
+            mensaje.textContent = 'Seleccione el equipo y complete el horario para verificar la disponibilidad.';
+            return;
+        }
+        const inicio = new Date(fechaInicio.value + 'T' + horaInicio.value);
+        const fin = new Date(fechaFin.value + 'T' + horaFin.value);
+        if (inicio < new Date() || fin <= inicio) {
+            mensaje.className = 'alert alert-warning mt-3';
+            mensaje.textContent = 'Seleccione un horario futuro válido. La finalización debe ser posterior al inicio.';
+            return;
+        }
+        mensaje.className = 'alert alert-info mt-3';
+        mensaje.textContent = 'Verificando disponibilidad del equipo...';
+        const parametros = new URLSearchParams({
+            idcomputo: computo.value,
+            fecha_inicio: fechaInicio.value,
+            hora_inicio: horaInicio.value,
+            fecha_fin: fechaFin.value,
+            hora_fin: horaFin.value
+        });
+        try {
+            const respuesta = await fetch('{{ url_for("disponibilidad_reserva") }}?' + parametros.toString());
+            const datos = await respuesta.json();
+            if (solicitudActual !== numeroSolicitud) return;
+            disponible = respuesta.ok && datos.valido === true;
+            mensaje.className = disponible ? 'alert alert-success mt-3' : 'alert alert-danger mt-3';
+            mensaje.textContent = datos.mensaje;
+            boton.disabled = !disponible;
+        } catch (error) {
+            if (solicitudActual !== numeroSolicitud) return;
+            mensaje.className = 'alert alert-danger mt-3';
+            mensaje.textContent = 'No fue posible verificar la disponibilidad del equipo.';
+            boton.disabled = true;
+        }
+    }
+    [computo, fechaInicio, horaInicio, fechaFin, horaFin].forEach(elemento => {
+        elemento.addEventListener('change', verificarDisponibilidad);
+    });
+    fechaInicio.addEventListener('change', function () {
+        fechaFin.min = fechaInicio.value || fechaHoy;
+        if (fechaFin.value && fechaFin.value < fechaInicio.value) {
+            fechaFin.value = fechaInicio.value;
+        }
+        verificarDisponibilidad();
+    });
+    formulario.addEventListener('submit', function (event) {
+        if (!disponible || boton.disabled) {
+            event.preventDefault();
+            alertify.warning('Primero debe verificar que el equipo esté disponible.');
+        }
+    });
+    modal.addEventListener('hidden.bs.modal', function () {
+        formulario.reset();
+        disponible = false;
+        numeroSolicitud++;
+        boton.disabled = true;
+        fechaInicio.min = fechaHoy;
+        fechaFin.min = fechaHoy;
+        mensaje.className = 'alert alert-secondary mt-3';
+        mensaje.textContent = 'Seleccione el equipo y complete el horario para verificar la disponibilidad.';
+    });
+});
+function confirmarCancelarReserva(event, formulario) {
+    event.preventDefault();
+    alertify.confirm('Cancelar Reserva', '¿Está seguro de que desea cancelar esta reserva?',
+        function () {
+            formulario.submit();
+        },
+        function () {
+            alertify.error('Operación cancelada');
+        }).set('labels', {
+            ok: 'Aceptar',
+            cancel: 'Cancelar'
+        });
+    return false;
+}
+</script>
+{% endblock %}

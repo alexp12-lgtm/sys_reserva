@@ -1,0 +1,184 @@
+
+{% extends "base.html" %}
+{% block title %}Mis Reservas{% endblock %}
+{% block content %}
+<main class="container py-5">
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 fw-bold">Mis Reservas</h1>
+                    <p class="text-secondary">Consulta y administra las reservas de cómputo que has solicitado.</p>
+                </div>
+                <div class="mt-3 mt-md-0">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm me-2" title="Volver al Dashboard">
+                        <i class="fa-solid fa-circle-arrow-left"></i>
+                    </a>
+                    <button type="button" class="btn btn-primary btn-sm" title="Nueva Reserva" data-bs-toggle="modal" data-bs-target="#modalAgregarReserva">
+                        <i class="fa-solid fa-calendar-plus me-1"></i>
+                    </button>
+                </div>
+            </div>
+            {% include 'reservas_docentes/modal_reserva_insert.html' %}
+            <hr>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card border-0 bg-primary bg-opacity-10 h-100">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="me-3 text-primary">
+                                <i class="fa-solid fa-calendar-days fa-2x"></i>
+                            </div>
+                            <div>
+                                <h2 class="h6 fw-bold mb-1">Total de Reservas</h2>
+                                <p class="mb-0 text-secondary">{{ estadisticas.total or 0 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 bg-success bg-opacity-10 h-100">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="me-3 text-success">
+                                <i class="fa-solid fa-circle-check fa-2x"></i>
+                            </div>
+                            <div>
+                                <h2 class="h6 fw-bold mb-1">Activas</h2>
+                                <p class="mb-0 text-secondary">{{ estadisticas.activas or 0 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 bg-info bg-opacity-10 h-100">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="me-3 text-info">
+                                <i class="fa-solid fa-flag-checkered fa-2x"></i>
+                            </div>
+                            <div>
+                                <h2 class="h6 fw-bold mb-1">Finalizadas</h2>
+                                <p class="mb-0 text-secondary">{{ estadisticas.finalizadas or 0 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 bg-danger bg-opacity-10 h-100">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="me-3 text-danger">
+                                <i class="fa-solid fa-calendar-xmark fa-2x"></i>
+                            </div>
+                            <div>
+                                <h2 class="h6 fw-bold mb-1">Canceladas</h2>
+                                <p class="mb-0 text-secondary">{{ estadisticas.canceladas or 0 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-8">
+                    <h2 class="h5 fw-bold mb-1">Listado de Reservas</h2>
+                    <p class="text-secondary mb-0">Solamente se muestran tus solicitudes.</p>
+                </div>
+                <div class="col-md-4">
+                    <form action="{{ url_for('reservas_docentes') }}" method="get" style="max-width: 400px; margin-left: auto;">
+                        <div class="input-group">
+                            <input type="search" class="form-control" name="buscar" placeholder="Buscar por equipo o código..." value="{{ buscar }}">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                            {% if buscar %}
+                            <a href="{{ url_for('reservas_docentes') }}" class="btn btn-warning" title="Limpiar búsqueda">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Código</th>
+                            <th>Cómputo</th>
+                            <th>Fecha de inicio</th>
+                            <th>Hora de inicio</th>
+                            <th>Fecha de finalización</th>
+                            <th>Hora de finalización</th>
+                            <th class="text-center">Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reserva in reservas %}
+                        <tr>
+                            <td>{{ loop.index + ((pagina - 1) * 10) }}</td>
+                            <td>{{ reserva.codigo }}</td>
+                            <td>{{ reserva.nombre }}</td>
+                            <td>{{ reserva.fecha_inicio.strftime('%d/%m/%Y') }}</td>
+                            <td>{{ reserva.hora_inicio }}</td>
+                            <td>{{ reserva.fecha_fin.strftime('%d/%m/%Y') }}</td>
+                            <td>{{ reserva.hora_fin }}</td>
+                            <td class="text-center">
+                                {% if reserva.estado == 1 %}
+                                <span class="badge bg-success">Activa</span>
+                                {% elif reserva.estado == 2 %}
+                                <span class="badge bg-info">Finalizada</span>
+                                {% else %}
+                                <span class="badge bg-danger">Cancelada</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                {% if reserva.estado == 1 %}
+                                <form method="POST" action="{{ url_for('cancelar_reserva_docente', idreserva=reserva.idreserva) }}" class="d-inline" onsubmit="return confirmEliminar(event,this);">
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Cancelar Reserva">
+                                        <i class="fa-solid fa-calendar-xmark"></i>
+                                    </button>
+                                </form>
+                                {% elif reserva.estado == 2 %}
+                                <span class="text-secondary" title="La reserva ya está finalizada">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                {% else %}
+                                <span class="text-secondary">Sin acciones</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="9" class="text-center text-secondary py-4">No tienes reservas registradas.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="row align-items-center mt-4">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0 text-secondary">Mostrando {{ reservas|length }} de {{ total }} reservas</p>
+                </div>
+                <div class="col-md-8">
+                    {% if total_paginas > 1 %}
+                    <nav aria-label="Paginación">
+                        <ul class="pagination justify-content-center justify-content-md-end mb-0">
+                            <li class="page-item {% if pagina == 1 %}disabled{% endif %}">
+                                <a class="page-link" href="{{ url_for('reservas_docentes', pagina=pagina-1, buscar=buscar) }}">&laquo;</a>
+                            </li>
+                            {% for numero in range(1, total_paginas + 1) %}
+                            <li class="page-item {% if numero == pagina %}active{% endif %}">
+                                <a class="page-link" href="{{ url_for('reservas_docentes', pagina=numero, buscar=buscar) }}">{{ numero }}</a>
+                            </li>
+                            {% endfor %}
+                            <li class="page-item {% if pagina == total_paginas %}disabled{% endif %}">
+                                <a class="page-link" href="{{ url_for('reservas_docentes', pagina=pagina+1, buscar=buscar) }}">&raquo;</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

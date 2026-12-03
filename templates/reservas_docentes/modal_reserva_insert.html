@@ -1,0 +1,51 @@
+<div class="modal fade" id="modalAgregarReserva" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('agregar_reserva_docente') }}">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar Reserva</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fa-solid fa-circle-info me-1"></i>
+                        La reserva se registrará automáticamente a tu nombre.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Cómputo</label>
+                        <select class="form-select" name="idcomputo" required>
+                            <option value="">Seleccione un equipo</option>
+                            {% for computo in computos %}
+                            <option value="{{ computo.idcomputo }}">{{ computo.codigo }} - {{ computo.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Fecha de inicio</label>
+                            <input type="date" class="form-control" name="fecha_inicio" min="{{ now }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Hora de inicio</label>
+                            <input type="time" class="form-control" name="hora_inicio" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Fecha de finalización</label>
+                            <input type="date" class="form-control" name="fecha_fin" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Hora de finalización</label>
+                            <input type="time" class="form-control" name="hora_fin" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fa-solid fa-floppy-disk me-1"></i> Guardar Reserva
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+
+<div class="modal fade" id="modalPerfil" tabindex="-1" aria-labelledby="modalPerfilLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <form method="POST" action="{{ url_for('editar_perfil') }}">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="modalPerfilLabel">
+            <i class="fa-solid fa-user-pen text-primary me-2"></i>
+            {% if docente %}Editar información personal{% else %}Registrar información personal{% endif %}
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Nombres</label>
+              <input type="text" class="form-control" name="nombres" value="{{ docente.nombres if docente else '' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Apellidos</label>
+              <input type="text" class="form-control" name="apellidos" value="{{ docente.apellidos if docente else '' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">DUI</label>
+              <input type="text" class="form-control usuario" name="dui" value="{{ docente.dui if docente else usuario }}" placeholder="00000000-0" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Teléfono</label>
+              <input type="text" class="form-control movil" name="telefono" value="{{ docente.telefono if docente else '' }}" placeholder="0000-0000" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-floppy-disk me-1"></i> Guardar información
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

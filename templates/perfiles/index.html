@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Mi Perfil{% endblock %}
+{% block content %}
+<main class="container py-4">
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-dark btn-sm">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Regresar
+                </a>
+                {% if docente %}
+                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPerfil">
+                    <i class="fa-solid fa-user-pen me-1"></i> Editar perfil
+                </button>
+                {% else %}
+                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPerfil">
+                    <i class="fa-solid fa-user-plus me-1"></i> Registrar perfil
+                </button>
+                {% endif %}
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPassword">
+                    <i class="fa-solid fa-key me-1"></i> Cambiar contraseña
+                </button>
+            </div>
+            {% if docente %}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-3 h-100">
+                        <small class="text-secondary">Nombres</small>
+                        <h6 class="fw-semibold mb-0">{{ docente.nombres }}</h6>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-3 h-100">
+                        <small class="text-secondary">Apellidos</small>
+                        <h6 class="fw-semibold mb-0">{{ docente.apellidos }}</h6>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-3 h-100">
+                        <small class="text-secondary">DUI</small>
+                        <h6 class="fw-semibold mb-0">{{ docente.dui }}</h6>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-3 h-100">
+                        <small class="text-secondary">Teléfono</small>
+                        <h6 class="fw-semibold mb-0">{{ docente.telefono }}</h6>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-3 h-100">
+                        <small class="text-secondary">Correo electrónico</small>
+                        <h6 class="fw-semibold mb-0">{{ correo }}</h6>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-3 h-100">
+                        <small class="text-secondary">Usuario</small>
+                        <h6 class="fw-semibold mb-0">{{ usuario }}</h6>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fa-solid fa-user-plus fa-4x text-secondary mb-3"></i>
+                <h4 class="fw-bold">Completa tu perfil</h4>
+                <p class="text-secondary">Todavía no tienes información personal registrada. Selecciona el botón para completar tus datos.</p>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalPerfil">
+                    <i class="fa-solid fa-user-pen me-1"></i> Registrar mis datos
+                </button>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</main>
+{% include 'perfiles/modal_perfil.html' %}
+{% include 'perfiles/modal_password.html' %}
+{% endblock %}

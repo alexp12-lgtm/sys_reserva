@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Panel principal{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+  <!-- Tarjeta superior de bienvenida -->
+  <div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4">
+      <div class="row align-items-center">
+        <!-- Izquierda: Dashboard -->
+        <div class="col-md-4 text-start">
+          <h1 class="h3 fw-bold mb-0">
+            Dashboard
+          </h1>
+        </div>
+
+        <!-- Centro: Logo -->
+        <div class="col-md-4 text-center">
+          <img src="{{ url_for('static', filename='img/src_icon.png') }}" class="img-fluid" alt="Logo SRC" style="max-width: 150px;">
+        </div>
+
+        <!-- Derecha: Bienvenida y usuario -->
+        <div class="col-md-4 text-end">
+          <h5 class="fw-bold mb-1">
+            Bienvenido
+          </h5>
+          <p class="text-secondary mb-1">
+            <strong>Nombre:</strong> {{ current_user.nombre }}
+          </p>
+          <p class="text-secondary mb-0">
+            <strong>Rol:</strong> {{ current_user.rol|capitalize }}
+          </p>
+        </div>
+      </div>
+
+      <hr>
+      <p class="text-secondary mb-0">
+        Has iniciado sesión correctamente.
+      </p>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Sección de Accesos rápidos -->
+  <h2 class="h4 fw-bold mb-3">Accesos rápidos</h2>
+  <div class="row g-4">
+    {% if current_user.rol == 'admin' %}
+    <!-- Tarjeta 1: Usuarios -->
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4">
+          <div class="text-primary mb-3 text-center">
+            <i class="fa-solid fa-users fa-2x"></i>
+            <div class="card-title fw-bold mb-2">Gestion de Usuarios</div>
+          </div>
+          <a href="{{ url_for('usuarios') }}" class="btn btn-primary w-100">
+            <b>Ir a Usuarios</b>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta 2: Gestion de Computo -->
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4">
+          <div class="text-primary mb-3 text-center">
+            <i class="fa-solid fa-desktop fa-2x"></i>
+            <div class="card-title fw-bold mb-2">Gestion de Computo</div>
+          </div>
+          <a href="{{ url_for('computos') }}" class="btn btn-primary w-100">
+            <b>Ir a Gestion de Computo</b>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Tarjeta 3: Docentes / Perfil -->
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4">
+          <div class="text-primary mb-3 text-center">
+            <i class="fa-solid fa-chalkboard-user fa-2x"></i>
+            {% if current_user.rol == 'admin' %}
+              <div class="card-title fw-bold mb-2">Gestion de Docentes</div>
+            {% else %}
+              <div class="card-title fw-bold mb-2">Gestion de Perfil</div>
+            {% endif %}
+          </div>
+          {% if current_user.rol == 'admin' %}
+            <a href="{{ url_for('docentes') }}" class="btn btn-primary w-100">
+              <b>Ir a Docentes</b>
+            </a>
+          {% else %}
+            <a href="{{ url_for('perfiles') }}" class="btn btn-primary w-100">
+              <b>Ir a Perfil</b>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta 4: Mis Reservas (solo docente) -->
+    {% if current_user.rol == 'docente' %}
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4">
+          <div class="text-primary mb-3 text-center">
+            <i class="fa-solid fa-calendar-check fa-2x"></i>
+            <div class="card-title fw-bold mb-2">Mis Reservas</div>
+          </div>
+          <a href="{{ url_for('reservas_docentes') }}" class="btn btn-primary w-100">
+            <b>Ir a Mis Reservas</b>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Tarjeta 5: Gestión de Reservas -->
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4">
+          <div class="text-primary mb-3 text-center">
+            <i class="fa-solid fa-calendar-check fa-2x"></i>
+            <div class="card-title fw-bold mb-2">Gestión de Reservas</div>
+          </div>
+          <a href="{{ url_for('reservas') }}" class="btn btn-primary w-100">
+            <b>Ir a Reservas</b>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div> 
+</main>
+{% endblock %}

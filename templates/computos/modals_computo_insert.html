@@ -1,0 +1,35 @@
+
+<div class="modal fade" id="modalAgregarComputo" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow">
+      <div class="modal-header border-bottom">
+        <h5 class="modal-title fw-bold">
+          <i class="fa-solid fa-computer text-primary me-2"></i> Agregar Cómputo
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <form action="{{ url_for('agregar_computo') }}" method="POST">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Código</label>
+            <input type="text" name="codigo" class="form-control" placeholder="Ej. COMP-013" maxlength="10" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Nombre del equipo</label>
+            <input type="text" name="nombre" class="form-control" placeholder="Ej. Computadora 13" maxlength="25" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Descripción</label>
+            <textarea name="descripcion" class="form-control" rows="3" placeholder="Descripción y características del equipo" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-floppy-disk me-1"></i> Guardar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
